@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Schedule Manager</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1><i class="fas fa-calendar-alt"></i> Class Schedule Manager</h1>
+                <div class="header-actions">
+                    <button class="btn btn-primary" id="add-section-btn">
+                        <i class="fas fa-plus"></i> Add Section
+                    </button>
+                    <div class="current-date">
+                        <span id="current-date-display"></span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar Navigation -->
+            <aside class="sidebar">
+                <nav class="nav-menu">
+                    <a href="#" class="nav-item active" data-section="dashboard">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a>
+                    <a href="#" class="nav-item" data-section="sections">
+                        <i class="fas fa-list"></i> Manage Sections
+                    </a>
+                    <a href="#" class="nav-item" data-section="calendar">
+                        <i class="fas fa-calendar"></i> A/B Day Calendar
+                    </a>
+                    <a href="#" class="nav-item" data-section="schedule">
+                        <i class="fas fa-clock"></i> Daily Schedule
+                    </a>
+                    <a href="#" class="nav-item" data-section="rosters">
+                        <i class="fas fa-users"></i> Student Rosters
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- Content Area -->
+            <section class="content-area">
+                <!-- Dashboard View -->
+                <div class="view-container" id="dashboard-view">
+                    <div class="dashboard-header">
+                        <h2>Today's Schedule</h2>
+                        <div class="day-type-indicator" id="day-type-indicator">
+                            <span class="day-label">Today is:</span>
+                            <span class="day-type" id="current-day-type">A Day</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Current Day Classes -->
+                    <div class="classes-grid" id="current-classes">
+                        <!-- Classes will be dynamically populated -->
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="total-sections">0</h3>
+                                <p>Total Sections</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-day"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="today-classes">0</h3>
+                                <p>Today's Classes</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="total-students">0</h3>
+                                <p>Total Students</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="conflicts-count">0</h3>
+                                <p>Conflicts</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sections Management View -->
+                <div class="view-container hidden" id="sections-view">
+                    <div class="sections-header">
+                        <h2>Manage Sections</h2>
+                        <button class="btn btn-primary" id="create-section-btn">
+                            <i class="fas fa-plus"></i> Create New Section
+                        </button>
+                    </div>
+                    
+                    <div class="sections-list" id="sections-list">
+                        <!-- Sections will be dynamically populated -->
+                    </div>
+                </div>
+
+                <!-- A/B Day Calendar View -->
+                <div class="view-container hidden" id="calendar-view">
+                    <div class="calendar-header">
+                        <h2>A/B Day Calendar</h2>
+                        <div class="calendar-controls">
+                            <button class="btn btn-secondary" id="prev-month">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <span class="month-year" id="month-year-display"></span>
+                            <button class="btn btn-secondary" id="next-month">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="calendar-legend">
+                        <div class="legend-item">
+                            <span class="legend-color a-day"></span>
+                            <span>A Day</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color b-day"></span>
+                            <span>B Day</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color no-school"></span>
+                            <span>No School</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color weekend"></span>
+                            <span>Weekend</span>
+                        </div>
+                    </div>
+                    
+                    <div class="calendar-container">
+                        <div class="calendar-grid" id="calendar-grid">
+                            <!-- Calendar will be dynamically generated -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daily Schedule View -->
+                <div class="view-container hidden" id="schedule-view">
+                    <div class="schedule-header">
+                        <h2>Daily Schedule</h2>
+                        <div class="date-picker-container">
+                            <input type="date" id="schedule-date-picker" class="date-picker">
+                        </div>
+                    </div>
+                    
+                    <div class="schedule-timeline" id="schedule-timeline">
+                        <!-- Timeline will be dynamically generated -->
+                    </div>
+                </div>
+
+                <!-- Student Rosters View -->
+                <div class="view-container hidden" id="rosters-view">
+                    <div class="rosters-header">
+                        <h2>Student Rosters</h2>
+                    </div>
+                    
+                    <div class="rosters-grid" id="rosters-grid">
+                        <!-- Rosters will be dynamically populated -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Section Creation/Editing -->
+    <div class="modal-overlay hidden" id="section-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Create New Section</h3>
+                <button class="modal-close" id="close-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form class="section-form" id="section-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="course-name">Course Name *</label>
+                        <input type="text" id="course-name" name="courseName" required 
+                               placeholder="e.g., Advanced Mathematics">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="section-code">Section Code *</label>
+                        <input type="text" id="section-code" name="sectionCode" required 
+                               placeholder="e.g., MATH-101-A">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject-area">Subject Area *</label>
+                        <select id="subject-area" name="subjectArea" required>
+                            <option value="">Select Subject</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="Science">Science</option>
+                            <option value="English">English</option>
+                            <option value="History">History</option>
+                            <option value="Art">Art</option>
+                            <option value="Music">Music</option>
+                            <option value="Physical Education">Physical Education</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="grade-level">Grade Level *</label>
+                        <select id="grade-level" name="gradeLevel" required>
+                            <option value="">Select Grade</option>
+                            <option value="K">Kindergarten</option>
+                            <option value="1">1st Grade</option>
+                            <option value="2">2nd Grade</option>
+                            <option value="3">3rd Grade</option>
+                            <option value="4">4th Grade</option>
+                            <option value="5">5th Grade</option>
+                            <option value="6">6th Grade</option>
+                            <option value="7">7th Grade</option>
+                            <option value="8">8th Grade</option>
+                            <option value="9">9th Grade</option>
+                            <option value="10">10th Grade</option>
+                            <option value="11">11th Grade</option>
+                            <option value="12">12th Grade</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="classroom">Classroom/Location *</label>
+                        <input type="text" id="classroom" name="classroom" required 
+                               placeholder="e.g., Room 101">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="max-students">Max Students *</label>
+                        <input type="number" id="max-students" name="maxStudents" required 
+                               min="1" max="50" placeholder="25">
+                    </div>
+                </div>
+                
+                <div class="schedule-section">
+                    <h4>Schedule Configuration</h4>
+                    
+                    <div class="form-group">
+                        <label for="schedule-type">Schedule Type *</label>
+                        <select id="schedule-type" name="scheduleType" required>
+                            <option value="">Select Type</option>
+                            <option value="daily">Daily (Monday-Friday)</option>
+                            <option value="a-day">A Day Only</option>
+                            <option value="b-day">B Day Only</option>
+                            <option value="custom">Custom Days</option>
+                        </select>
+                    </div>
+                    
+                    <div class="time-inputs">
+                        <div class="form-group">
+                            <label for="start-time">Start Time *</label>
+                            <input type="time" id="start-time" name="startTime" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="end-time">End Time *</label>
+                            <input type="time" id="end-time" name="endTime" required>
+                        </div>
+                    </div>
+                    
+                    <div class="custom-days hidden" id="custom-days">
+                        <label>Select Days:</label>
+                        <div class="days-checkboxes">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="days" value="monday"> Monday
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="days" value="tuesday"> Tuesday
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="days" value="wednesday"> Wednesday
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="days" value="thursday"> Thursday
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="days" value="friday"> Friday
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-section">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Section</button>
+                </div>
+                
+                <div class="validation-messages" id="validation-messages">
+                    <!-- Validation messages will appear here -->
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Conflict Warning Modal -->
+    <div class="modal-overlay hidden" id="conflict-modal">
+        <div class="modal-content conflict-modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-exclamation-triangle"></i> Schedule Conflict Detected</h3>
+            </div>
+            <div class="conflict-details" id="conflict-details">
+                <!-- Conflict information will be populated here -->
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" id="cancel-conflict">Cancel</button>
+                <button type="button" class="btn btn-warning" id="override-conflict">Override Conflict</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
